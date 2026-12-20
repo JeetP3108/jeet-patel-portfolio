@@ -25,9 +25,78 @@ export type CaseStudy = {
   architecture: { label: string; detail: string }[];
   stack: string[];
   impact: string[];
+  github?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    id: "nephroai",
+    title: "NephroAI",
+    org: "Full-Stack Medical AI Research Workbench",
+    categories: ["healthcare", "fullstack"],
+    summary:
+      "Research-only medical AI workbench: React + TypeScript, Streamlit, and Plotly Dash on one FastAPI inference and validation API, with TensorFlow VGG16, Grad-CAM, PostgreSQL, MLflow, and Prometheus.",
+    problem:
+      "Kidney CT model exploration needed a research workbench where inference, held-out evaluation, and analytics shared one API. Predictions stay labeled research-only, with no clinical validation, HIPAA, FDA, or GxP claims.",
+    architecture: [
+      {
+        label: "React + TS / Streamlit / Plotly Dash",
+        detail:
+          "Three independent UIs: React + TypeScript workbench, Streamlit experimentation playground, and Plotly Dash evaluation analytics. Clients call FastAPI and never load models or write the database directly.",
+      },
+      {
+        label: "FastAPI Inference & Validation API",
+        detail:
+          "Single source of truth for inference, upload validation, and persistence. SQLAlchemy 2.0 models and Alembic migrations own the schema. Uploaded images are validated in memory.",
+      },
+      {
+        label: "TensorFlow VGG16 + Grad-CAM",
+        detail:
+          "Swappable model adapter with unified 224×224 preprocessing, in-memory Grad-CAM overlays, and a reproducible held-out evaluation runner. Demo Mode never fabricates a heatmap.",
+      },
+      {
+        label: "PostgreSQL + Alembic",
+        detail:
+          "Production persistence stores prediction and evaluation metadata only. Raw image bytes and Grad-CAM overlays are not retained.",
+      },
+      {
+        label: "MLflow Registry",
+        detail:
+          "Optional experiment tracking and model registry with research lifecycle tags. Registry presence is not clinical validation.",
+      },
+      {
+        label: "Prometheus + Grafana",
+        detail:
+          "FastAPI exposes GET /metrics for Prometheus scrape and Grafana dashboards covering HTTP traffic, inference latency, and adapter readiness.",
+      },
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "FastAPI",
+      "Streamlit",
+      "Plotly Dash",
+      "TensorFlow",
+      "SQLAlchemy 2.0",
+      "Alembic",
+      "PostgreSQL",
+      "VGG16",
+      "Grad-CAM",
+      "MLflow",
+      "Prometheus",
+      "Grafana",
+      "Playwright",
+      "GitHub Actions",
+      "Docker Compose",
+    ],
+    impact: [
+      "Built a single-source-of-truth FastAPI backend with SQLAlchemy 2.0 and Alembic migrations serving three independent UIs: a React + TypeScript workbench, a Streamlit experimentation playground, and Plotly Dash evaluation analytics.",
+      "Implemented a swappable TensorFlow / VGG16 model adapter with unified 224×224 preprocessing, in-memory Grad-CAM explainability, a reproducible held-out evaluation runner, and MLflow experiment tracking and model registry.",
+      "Hardened the research stack with Prometheus + Grafana observability on /metrics, sliding-window rate limiting, strict security headers, zero raw image retention, Playwright E2E, GitHub Actions CI/CD, and one-command Docker Compose.",
+      "Framed as a research-only workbench. Predictions are for exploration only and do not claim clinical validation, HIPAA compliance, FDA approval, or GxP certification.",
+    ],
+    github: "https://github.com/JeetP3108/nephro-ai",
+  },
   {
     id: "snoopy",
     title: "Snoopy",
@@ -111,37 +180,6 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Python", "FastAPI", "MCP", "Vector Search"],
     impact: [
       "Developed semantic document retrieval and knowledge discovery workflows using vector embeddings and modular MCP APIs, with developer documentation.",
-    ],
-  },
-  {
-    id: "nephroai",
-    title: "NephroAI",
-    org: "Full-Stack Healthcare AI Platform",
-    categories: ["healthcare", "fullstack"],
-    summary:
-      "Interactive kidney CT classification with inference, model evaluation, parameter controls, and user feedback.",
-    problem:
-      "Kidney CT classification needed an interactive application where inference, evaluation, and parameter controls were usable together, not only as a training script.",
-    architecture: [
-      { label: "React Interface", detail: "React and TypeScript, with Streamlit and Plotly Dash views" },
-      { label: "FastAPI Inference API", detail: "Inference and application API" },
-      { label: "TensorFlow CT Model", detail: "Kidney CT classification model" },
-      { label: "MLflow Evaluation", detail: "Model evaluation and experiment tracking" },
-      { label: "Docker CI/CD and Feedback", detail: "Docker and CI/CD, plus parameter controls and user feedback" },
-    ],
-    stack: [
-      "React",
-      "TypeScript",
-      "FastAPI",
-      "TensorFlow",
-      "MLflow",
-      "Streamlit",
-      "Plotly Dash",
-      "Docker",
-      "CI/CD",
-    ],
-    impact: [
-      "Built an interactive kidney CT classification application with inference, model evaluation, parameter controls, and user feedback.",
     ],
   },
 ];

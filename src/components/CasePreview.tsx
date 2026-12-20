@@ -4,7 +4,7 @@ const metrics: Record<string, string> = {
   snoopy: "20 min → under 6 min",
   nanda: "15 min → under 6 min · ~45% less waste",
   emate: "Semantic retrieval with modular MCP APIs",
-  nephroai: "Inference, evaluation, and feedback in one app",
+  nephroai: "Research-only · three UIs, one FastAPI source of truth",
 };
 
 export function CasePreview({ study }: { study: CaseStudy }) {

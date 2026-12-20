@@ -13,7 +13,7 @@ export function CaseStudies() {
     snoopy: "Account research: 20 minutes → under 6 minutes",
     nanda: "Case review: 15 minutes → under 6 minutes · ~45% less resource waste",
     emate: "Semantic retrieval and knowledge discovery with modular MCP APIs",
-    nephroai: "Inference, model evaluation, parameter controls, and user feedback",
+    nephroai: "Research-only workbench · React, Streamlit, and Dash on one FastAPI API",
   };
 
   return (
@@ -70,9 +70,16 @@ export function CaseStudies() {
                     <span key={item} className="chip">{item}</span>
                   ))}
                 </div>
-                <button type="button" className="pill mt-6" onClick={() => setActive(study)}>
-                  Read case study →
-                </button>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button type="button" className="pill" onClick={() => setActive(study)}>
+                    Read case study →
+                  </button>
+                  {study.github ? (
+                    <a className="pill" href={study.github} target="_blank" rel="noreferrer">
+                      GitHub ↗
+                    </a>
+                  ) : null}
+                </div>
               </div>
             </article>
           ))}
@@ -169,6 +176,14 @@ function CaseDialog({ study, onClose }: { study: CaseStudy; onClose: () => void 
             ))}
           </ul>
         </section>
+
+        {study.github ? (
+          <div className="mt-8">
+            <a className="pill" href={study.github} target="_blank" rel="noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        ) : null}
         </div>
       </div>
     </div>,
